@@ -64,7 +64,7 @@ RVOCs（RISC-V Open Computing System）是一套**软硬件一体的开放异构
         ▼ 产物（统一命名，验收后交付）
 ┌─────────────────────────────────────────────────────────────┐
 │  rvocs-vllm-tt-riscv64:v0.1.0      （SWR 公共命名空间）      │
-│  rvocs-vllm-therock10.0-r9700-riscv64:v0.1.0                │
+│  rvocs-vllm-therock10.0-r9700-riscv64:v0.2.2                │
 │  rvocs-tt-deps_v0.1.0_riscv64.deb  （GitHub Releases）      │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -75,11 +75,15 @@ RVOCs（RISC-V Open Computing System）是一套**软硬件一体的开放异构
 
 | 软件栈 / 路径 | 目标设备 | riscv64 | x86_64 | 当前公开状态 |
 |---|---|---|---|---|
-| AMD ROCm / TheRock | Radeon AI PRO R9700（gfx1201）· 当前参考实现 | ✅ 已支持 | 🔲 待支持 | ✅ 端到端 LLM 已验证 |
+| AMD ROCm / TheRock | Radeon AI PRO R9700（gfx1201）· 当前参考实现 | ✅ 已支持 | ✅ 已支持† | ✅ 端到端 LLM 已验证 |
 | Tenstorrent TT-Metal / TT-NN | Wormhole / Blackhole 系列（n300 等） | 🔶 适配中 | ✅ 已支持 | 🔶 组件验收通过，端到端待真卡验证 |
 | CUDA / 国产加速卡 | 按实际设备适配 | 🔲 待定 | 🔲 待定 | 🔲 预留 target 扩展 |
 
 架构列表示该软件栈在各宿主架构上的状态：**已支持**＝可构建并跑通端到端；**适配中**＝构建与组件验收通过、端到端验证推进中；**待支持 / 待定**＝尚未适配。
+
+† x86_64 的 AMD ROCm 镜像是 **AMD 官方发布镜像的改名版本**（本仓库不做源码构建）：
+`./rvocs.sh --target therock --arch x86 --download` 获取；`--build` 在该架构上会明确拒绝，
+源码构建仅在 riscv64 提供。
 
 覆盖架构：**riscv64 / x86_64**（目标架构须与宿主一致，不做交叉构建）。
 
@@ -119,8 +123,9 @@ cd rvocs-main
 
 ```bash
 # AMD 路径（参考实现）：拉已发布镜像，或源码构建（首次约 20 小时）
-./rvocs.sh --target therock --arch riscv --download     # rvocs-vllm-therock10.0-r9700-riscv64:v0.1.0
+./rvocs.sh --target therock --arch riscv --download     # rvocs-vllm-therock10.0-r9700-riscv64:v0.2.2
 ./rvocs.sh --target therock --arch riscv --build
+./rvocs.sh --target therock --arch x86 --download       # x86_64：AMD 官方 ROCm 镜像改名版（vllm0.27.0）
 
 # Tenstorrent 路径
 ./rvocs.sh --target tt-stack --arch riscv --download # rvocs-vllm-tt-riscv64:v0.1.0
