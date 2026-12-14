@@ -81,7 +81,7 @@ device software stack:
         ▼ artifacts (uniform naming, delivered after acceptance)
 ┌─────────────────────────────────────────────────────────────┐
 │  rvocs-vllm-tt-riscv64:v0.1.0        (public SWR namespace) │
-│  rvocs-vllm-therock10.0-r9700-riscv64:v0.1.0                │
+│  rvocs-vllm-therock10.0-r9700-riscv64:v0.2.2                │
 │  rvocs-tt-deps_v0.1.0_riscv64.deb    (GitHub Releases)      │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -93,11 +93,15 @@ Design trade-offs and the target integration mechanism:
 
 | Stack / path | Target device | riscv64 | x86_64 | Public status |
 |---|---|---|---|---|
-| AMD ROCm / TheRock | Radeon AI PRO R9700 (gfx1201) — current reference | ✅ supported | 🔲 pending | ✅ end-to-end LLM validated |
+| AMD ROCm / TheRock | Radeon AI PRO R9700 (gfx1201) — current reference | ✅ supported | ✅ supported† | ✅ end-to-end LLM validated |
 | Tenstorrent TT-Metal / TT-NN | Wormhole / Blackhole family (n300, …) | 🔶 in progress | ✅ supported | 🔶 component acceptance pass, end-to-end pending real-card validation |
 | CUDA / domestic accelerators | per-device adaptation | 🔲 TBD | 🔲 TBD | 🔲 target extension reserved |
 
 Each architecture column shows the state of that stack on that host architecture: **supported** = builds and runs end to end; **in progress** = build and component acceptance pass with end-to-end validation underway; **pending / TBD** = not ported yet.
+
+† The x86_64 AMD ROCm image is **AMD's official published image, retagged** (no source build in this
+repository): fetch it with `./rvocs.sh --target therock --arch x86 --download`. `--build` is rejected
+on that architecture; source builds are riscv64-only.
 
 Architectures: **riscv64 / x86_64** (target arch must match the host; no cross builds).
 
@@ -143,8 +147,9 @@ cd rvocs-main
 
 ```bash
 # AMD path (reference): pull the published image, or build from source (~20 h first time)
-./rvocs.sh --target therock --arch riscv --download     # rvocs-vllm-therock10.0-r9700-riscv64:v0.1.0
+./rvocs.sh --target therock --arch riscv --download     # rvocs-vllm-therock10.0-r9700-riscv64:v0.2.2
 ./rvocs.sh --target therock --arch riscv --build
+./rvocs.sh --target therock --arch x86 --download       # x86_64: AMD's official ROCm image, retagged (vllm0.27.0)
 
 # Tenstorrent path
 ./rvocs.sh --target tt-stack --arch riscv --download # rvocs-vllm-tt-riscv64:v0.1.0
